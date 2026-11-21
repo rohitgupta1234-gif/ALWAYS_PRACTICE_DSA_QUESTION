@@ -1,0 +1,34 @@
+/* Structure of a Binary Tree Node
+class Node {
+  public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+};*/
+
+class Solution {
+  public:
+    void your(Node *root,int &k,int &ans){
+        if(!root){
+            return;
+        }
+        your(root->right,k,ans);
+        k--;
+        if(k==0){
+            ans=root->data;
+            return;
+        }
+        your(root->left,k,ans);
+    }
+    int kthLargest(Node *root, int k) {
+        // code here
+        int ans=0;
+      your(root,k,ans);
+      return ans;
+    }
+};
