@@ -1,0 +1,45 @@
+/* Definition of Tree Node
+class Node {
+public:
+    int data;
+    Node *left;
+    Node *right;
+
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+};
+*/
+
+class Solution {
+  public:
+   void find(vector<int>&ans,Node *root){
+       if(root==NULL){
+           return;
+       }
+       if(root->left && !root->right){
+           ans.push_back(root->left->data);
+           
+       }
+        if(root->right && !root->left){
+           ans.push_back(root->right->data);
+       }
+       find(ans,root->left);
+       find(ans,root->right);
+   }
+    vector<int> noSibling(Node* root) {
+        // code here
+        vector<int>ans;
+        find(ans,root);
+        if(ans.size()==0){
+            return {-1};
+        }
+        else{
+            sort(ans.begin(),ans.end());
+            return ans;
+        }
+        
+        
+    }
+};
