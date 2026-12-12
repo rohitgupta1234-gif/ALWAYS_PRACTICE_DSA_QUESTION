@@ -1,0 +1,36 @@
+/* Structure of a Binary Search Tree node
+class Node {
+public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+}; */
+
+class Solution {
+  public:
+    bool solve(Node *root,long long mini,long long maxi){
+        if(root==NULL ){
+            return true;
+        }
+        if(root){
+            int x=root->data;
+            if(x<=mini || x>=maxi){
+                return false;
+            }
+        }
+        return (solve(root->left,mini,root->data) && solve(root->right,root->data,maxi));
+        
+    }
+    bool isBST(Node* root) {
+        // code here
+       long long mini=INT_MIN;
+       long long maxi=INT_MAX;
+       return solve(root,mini,maxi);
+        
+    }
+};
