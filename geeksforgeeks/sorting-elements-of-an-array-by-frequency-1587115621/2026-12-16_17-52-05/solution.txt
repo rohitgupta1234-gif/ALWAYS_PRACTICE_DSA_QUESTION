@@ -1,0 +1,52 @@
+class Solution {
+  public:
+    vector<int> sortByFreq(vector<int>& arr) {
+        // code here
+        map<int,int> mp;
+
+                // Count frequency
+                for(int i=0; i<arr.size(); i++){
+                    mp[arr[i]]++;
+                }
+
+                vector<pair<int,int>> v;
+
+                // Store frequency and element
+                for(auto p : mp){
+                    v.push_back({p.second,p.first});
+                }
+
+                // Sort by frequency descending
+                sort(v.begin(), v.end());
+
+                reverse(v.begin(), v.end());
+
+                // Fix equal frequencies: element ascending
+                for(int i=0; i<v.size(); ){
+
+                    int j=i;
+
+                    while(j<v.size() && v[i].first==v[j].first){
+                        j++;
+                    }
+
+                    sort(v.begin()+i, v.begin()+j,
+                        [](pair<int,int> a, pair<int,int> b){
+                            return a.second < b.second;
+                        });
+
+                    i=j;
+                }
+
+                vector<int> ans;
+
+                // Create answer
+                for(int i=0; i<v.size(); i++){
+                    for(int j=0; j<v[i].first; j++){
+                        ans.push_back(v[i].second);
+                    }
+                }
+
+                return ans;
+    }
+};
