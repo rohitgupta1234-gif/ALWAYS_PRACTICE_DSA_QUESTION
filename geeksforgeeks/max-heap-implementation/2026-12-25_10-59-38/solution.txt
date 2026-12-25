@@ -1,0 +1,65 @@
+class maxHeap {
+  private:
+    // Initialize your data members
+    vector<int>arr;
+
+  public:
+
+    void push(int x) {
+        // Insert x into the heap
+        arr.push_back(x);
+        int index=arr.size()-1;
+        while(index>0 && arr[(index-1)/2]<arr[index]){
+            swap(arr[(index-1)/2],arr[index]);
+            index=(index-1)/2;
+        }
+        return;
+        
+    }
+
+    void pop() {
+        // Remove the top (maximum) element
+        if(arr.size()==0){
+            return ;
+        }
+        if(arr.size()==1){
+            arr.pop_back();
+            return;
+        }
+        arr[0]=arr[arr.size()-1];
+        arr.pop_back();
+        int n=arr.size();
+        int index=0;
+        while(true){
+            int left=2*index+1;
+            int right=2*index+2;
+            int smallest=index;
+            if(left<n && arr[left]>arr[smallest]){
+                smallest=left;
+            }
+            if(right<n && arr[right]>arr[smallest]){
+                smallest=right;
+            }
+            if(index==smallest){
+                break;
+            }
+            swap(arr[index],arr[smallest]);
+            index=smallest;
+            
+        }
+        
+    }
+
+    int peek() {
+        // Return the top element or -1 if empty
+        if(arr.size()==0){
+            return -1;
+        }
+        return arr[0];
+    }
+
+    int size() {
+        // Return the number of elements in the heap
+        return arr.size();
+    }
+};
