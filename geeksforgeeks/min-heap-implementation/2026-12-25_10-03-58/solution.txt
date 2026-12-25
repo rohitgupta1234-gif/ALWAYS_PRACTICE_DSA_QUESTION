@@ -1,0 +1,71 @@
+class MinHeap {
+  private:
+    // Initialize your data members
+    vector<int>heapify;
+
+  public:
+    void push(int x) {
+        // code here
+        heapify.push_back(x);
+        int index=heapify.size()-1;
+        while(index>0 && heapify[(index-1)/2]>heapify[index] ){
+            swap(heapify[(index-1)/2],heapify[index]);
+            index=(index-1)/2;
+        }
+        
+    }
+
+    void pop() {
+        if(heapify.size()==0){
+            return ;
+        }
+        if(heapify.size()==1){
+            heapify.pop_back();
+            return;
+        }
+        int index=0;
+        heapify[index]=heapify[heapify.size()-1];
+        heapify.pop_back();
+        int n=heapify.size();
+        
+       while (true) {
+                  int left = 2 * index + 1;
+                  int right = 2 * index + 2;
+                  int smallest = index;
+
+                  if (left < n && heapify[left] < heapify[smallest]) {
+                      smallest = left;
+                  }
+
+                  if (right < n && heapify[right] < heapify[smallest]) {
+                      smallest = right;
+                  }
+
+                  if (smallest == index) {
+                      break;
+                  }
+
+                  swap(heapify[index], heapify[smallest]);
+                  index = smallest;
+              }
+        
+        
+        
+        // code here
+    }
+
+        
+    int peek() {
+        // code here
+        if(heapify.size()==0){
+            return -1;
+        }
+        return heapify[0];
+    }
+        
+
+    int size() {
+        // code here
+        return heapify.size();
+    }
+};
