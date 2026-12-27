@@ -1,0 +1,51 @@
+/*
+class Node {
+public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+*/
+class Solution {
+  public:
+    Node* buildTree(vector<int>& nodes) {
+        // code here
+        if(nodes.size()==0){
+            return nullptr;
+        }
+        if(nodes[0]==-1){
+            return nullptr;
+        }
+        queue<Node *>q;
+        Node *root=new Node(nodes[0]);
+        q.push(root);
+        int i=1;
+        while(!q.empty() && i<nodes.size()){
+            Node *curr=q.front();
+            q.pop();
+            if(i<nodes.size() && nodes[i]!=-1){
+                Node *temp=new Node(nodes[i++]);
+                curr->left=temp;
+                q.push(temp);
+                
+            }
+            if(i<nodes.size() && nodes[i]!=-1){
+                 Node *temp=new Node(nodes[i++]);
+                curr->right=temp;
+                q.push(temp);
+            }
+            if(nodes[i]==-1){
+                i++;
+            }
+            
+            
+        }
+        return root;
+    }
+};
