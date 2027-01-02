@@ -1,0 +1,48 @@
+/* Structure of a Tree Node
+class Node {
+public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = nullptr;
+        right = nullptr;
+    }
+}; */
+class Solution {
+  public:
+    void answer(Node *root,vector<vector<int>>&ans,vector<int>&temp){
+        if(!root){
+            return;
+        }
+        temp.push_back(root->data);
+        if(!root->left && !root->right){
+            ans.push_back(temp);
+            temp.pop_back();
+            return;
+        }
+        answer(root->left,ans,temp);
+        answer(root->right,ans,temp);
+        temp.pop_back();
+    }
+    int treePathsSum(Node *root) {
+        // code here
+        if(!root){
+            return 0;
+        }
+        vector<vector<int>>ans;
+        vector<int>temp;
+        answer(root,ans,temp);
+        long long sum=0;
+        for(int i=0; i<ans.size(); i++){
+            int num=0;
+            for(int j=0; j<ans[i].size(); j++){
+                num=num*10+ans[i][j];
+            }
+            sum+=num;
+        }
+        return sum;
+    }
+};
